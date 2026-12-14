@@ -5,7 +5,7 @@
   GL.init = function (o) {
     var cur = o.current || 1;
     document.body.classList.add("t-" + (o.theme || "light"));
-    var ann = [["GL X NICOBAR · LAUNCHING 17 DEC 2026"], ["✨ Easy 30 Days Exchange"]];
+    var ann = [["GL X NICOBAR · ARRIVING 17 DEC 2026"], ["✨ Easy 30 Days Exchange"]];
     var annHtml = [1, 2, 3, 4].map(function () { return ann.map(function (a) { return "<span>" + a[0] + "</span><span><i>•</i></span>"; }).join(""); }).join("");
     var nav = (o.nav || []).map(function (n) { return '<a href="' + n[1] + '">' + n[0] + "</a>"; }).join("");
     var hdrHtml = o.header === false ? "" :

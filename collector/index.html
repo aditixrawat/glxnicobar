@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gully Labs × Nicobar · The Collector's Edition</title>
-<meta name="description" content="Gully Labs × Nicobar. Five styles for men and women. Launching 17 December 2026.">
+<meta name="description" content="Gully Labs × Nicobar. Five styles for men and women. Arriving 17 December 2026.">
 <link rel="stylesheet" href="../shared/gl.css?v=4">
 <link rel="preload" as="image" href="../assets/indian-ocean-M-three-q.jpg">
 <!--
@@ -38,7 +38,7 @@
 .card .zones{display:none}
 .card .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;gap:5px;justify-content:center;z-index:4;pointer-events:none}
 .card .dots i{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.28);transition:all .2s}.card .dots i.on{background:#000;width:8px;height:8px}
-.card .pills{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:4px;padding:0 8px 8px;z-index:6;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.card .pills{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:0 8px 8px;z-index:6;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
 .card .pill{pointer-events:auto;min-width:34px;padding:9px 11px;border-radius:999px;border:1px solid rgba(0,0,0,.7);background:#fff;color:#000;font:600 13px/1 var(--sans);letter-spacing:0;text-transform:none;box-shadow:none;cursor:pointer;touch-action:manipulation;transition:background .15s,color .15s}
 .card .pill:hover,.card .pill:focus-visible{background:#000;color:#fff;outline:none}
 .card .pill[disabled]{opacity:.35;text-decoration:line-through;pointer-events:none}
@@ -49,20 +49,25 @@
   .card:hover .pills{bottom:22px}
 }
 @media(max-width:768px),(hover:none){
-  .card .pills{opacity:0;visibility:hidden;transform:none;transition:none;padding-right:6px}
+  .card .pills{opacity:0;visibility:hidden;transform:none;transition:none}
   .card__img.size-active .pills{opacity:1;visibility:visible}
 }
 .card__img.size-active .pills{opacity:1;visibility:visible;transform:none;bottom:22px}
-@media(max-width:768px),(hover:none){.card__img.size-active .pills{bottom:0}}
+@media(max-width:768px),(hover:none){
+  .card__img.size-active .pills{bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:20px 8px 8px;background:linear-gradient(to top,rgba(240,239,237,.97) 75%,rgba(240,239,237,0));}
+  .card__img.size-active .pill{min-width:0;width:36px;height:36px;padding:0;border-radius:50%;justify-self:center;font-size:13px;border-color:rgba(20,33,59,.45)}
+  .card__img.size-active .dots{opacity:0}
+}
+@media(max-width:600px){.card__n{font-size:14px}.card__p{font-size:13px}.card__c{font-size:12px;gap:6px}.card__c .dot{width:12px;height:12px;margin:0 2px}.card .add{font-size:11px;letter-spacing:.12em}}
 @keyframes pill-hop{0%{transform:none}30%{transform:translateY(-4px)}55%{transform:none}72%{transform:translateY(-1.5px)}100%{transform:none}}
 .pills.nudge .pill{animation:pill-hop .55s ease-out both}
 .card__info{padding:12px 0 0;display:flex;flex-direction:column;gap:4px}
-.card__n{font-size:14px;line-height:1.3}
-.card__p{font-size:13px;font-weight:700}
+.card__n{font-size:15px;line-height:1.3;color:#fff;font-weight:500}
+.card__p{font-size:14px;font-weight:700;color:#F6E7C8}
 .card__r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px}
-.card__c{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mute)}
-.card__c .dot{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
-.card .add{position:relative;flex:none;height:32px;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.5);color:#fff;font-size:11px;letter-spacing:.14em;font-weight:700;cursor:pointer;text-transform:uppercase}
+.card__c{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(255,255,255,.9);font-weight:500}
+.card__c .dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--navy-d),0 0 0 3.5px rgba(255,255,255,.9);margin:0 3px}
+.card .add{position:relative;flex:none;height:32px;background:none;border:none;border-bottom:1.5px solid #fff;color:#fff;font-size:12px;letter-spacing:.14em;font-weight:700;cursor:pointer;text-transform:uppercase}
 .card .add::before{content:"";position:absolute;inset:-7px -12px}
 .card .add:hover{border-color:var(--steel);color:var(--steel)}
 .brandstrip,.gfoot,.switch{display:none!important}
@@ -77,8 +82,10 @@
 #reveal{height:320vh;position:relative}
 #reveal .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--cream)}
 #reveal .stick .shoe{position:absolute;inset:0;display:grid;place-items:center}
-#reveal .stick .shoe img{width:min(92vw,120vh);height:auto;transform:scale(var(--ss,1.3));will-change:transform}
+#reveal .stick .shoe img{width:min(92vw,120vh);height:auto;transform:translateY(var(--sy,0px)) scale(var(--ss,1.3));will-change:transform}
 #reveal .stick svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:899px){#reveal .stick .shoe{bottom:clamp(220px,30vh,280px);overflow:visible;--S:min(122vw,calc((100svh - clamp(220px,30vh,280px)) * 2))}#reveal .stick .shoe img{position:absolute;width:var(--S);max-width:none;left:calc(50% - var(--S) * .5);top:max(0px,calc(100% - var(--S) * .73 - clamp(16px,4vh,40px)))}}
+@media(min-width:900px){#reveal .stick .shoe{bottom:calc(6vh + 274px);overflow:visible}#reveal .stick .shoe{top:clamp(24px,4vh,48px);overflow:visible;--S:min(calc((100svh - calc(6vh + 274px) - clamp(24px,4vh,48px)) * 2.1),125vw)}#reveal .stick .shoe img{position:absolute;width:var(--S);max-width:none;left:calc(50% - var(--S) * .485);top:calc(50% - var(--S) * .51)}}
 .sleeve{position:absolute;inset:0;background:var(--red);color:#fff;display:grid;place-items:center;transform:translateX(calc(var(--sl,0) * 102%));will-change:transform;text-align:center;padding:24px;overflow:hidden}
 .sleeve>*{position:relative;z-index:2}
 .sleeve .leo{position:absolute;z-index:1}
@@ -92,11 +99,12 @@
 .title-end h2{font-size:clamp(28px,4.6vw,64px);margin:14px 0 18px}
 .title-end .btn{background:#000;color:#fff}
 .title-end .ribbon{background:var(--red)}
-#reveal .stick .pull{position:absolute;right:20px;bottom:20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#000;opacity:calc(1 - var(--te,0))}
+#reveal .stick .pull{position:absolute;right:20px;bottom:20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;font-weight:600;opacity:calc(1 - var(--te,0))}
+#reveal .stick .star-edge{fill:none;stroke:#F6E7C8;stroke-width:2.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px rgba(246,231,200,.85)) drop-shadow(0 0 18px rgba(246,231,200,.45))}
 
 .board-sec{position:relative;overflow:clip;background:var(--navy-d)}
-.board-sec::before{content:"";position:absolute;inset:0;background:url("../assets/snakes-ladders-bg.jpg") center top/cover no-repeat;opacity:.22;pointer-events:none}
-.board-sec::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(14,23,48,.22) 0%,rgba(14,23,48,.78) 100%);pointer-events:none}
+.board-sec::before{content:"";position:absolute;inset:0;background:url("../assets/snakes-ladders-bg.jpg") center top/cover no-repeat;opacity:.16;pointer-events:none}
+.board-sec::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(14,23,48,.35) 0%,rgba(14,23,48,.85) 100%);pointer-events:none}
 .board-sec>*{position:relative;z-index:2}
 .leo{position:absolute;pointer-events:none;user-select:none;width:clamp(108px,12.5vw,195px);height:auto;z-index:3;filter:drop-shadow(0 18px 34px rgba(0,0,0,.35))}
 .leo.r{transform:scaleX(-1)}
@@ -110,15 +118,16 @@
 .ch.in .frame{clip-path:inset(0)}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease,transform .9s var(--ease);transform:scale(1.03)}
 .frame img.on{opacity:1;transform:none}
-.frame .arr{position:absolute;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:rgba(40,44,52,.82);color:#fff;display:grid;place-items:center;font-size:16px;z-index:3}
+.frame .arr{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border:none;border-radius:50%;background:rgba(20,33,59,.86);color:#fff;display:grid;place-items:center;z-index:3;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:background .2s,transform .2s}
+.frame .arr svg{display:block}.frame .arr:hover{background:#14213B;transform:scale(1.06)}
 .frame .arr.p{left:12px}.frame .arr.n{right:12px}
 .frame .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:6px;justify-content:center;z-index:3}.frame .dots i{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.25);transition:all .3s}.frame .dots i.on{background:#000;width:18px;border-radius:3px}
 .loupe{position:absolute;width:180px;height:180px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .2s;background-repeat:no-repeat;background-color:var(--cream);box-shadow:inset 0 0 0 2px #fff}
 .frame:hover .loupe.ok{opacity:1}
-.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}.thumbs::-webkit-scrollbar{display:none}
+.thumbs{display:flex;gap:10px;margin-top:6px;padding:4px;overflow-x:auto;scrollbar-width:none}.thumbs::-webkit-scrollbar{display:none}
 .thumbs button{flex:0 0 66px;aspect-ratio:1;background:var(--cream);opacity:.55;transition:opacity .3s;box-shadow:inset 0 0 0 1.5px transparent}
 .thumbs button img{width:100%;height:100%;object-fit:cover}
-.thumbs button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 1.5px var(--fg)}
+.thumbs button[aria-pressed=true]{opacity:1;outline:2px solid #F6E7C8;outline-offset:2px}
 .info{min-width:0;padding-top:clamp(0px,3vw,40px)}
 .info h3{font-size:clamp(34px,4.6vw,64px);margin-top:14px}
 .info .meta{margin-top:10px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
@@ -138,15 +147,21 @@
 #strip .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:24px;background:var(--red-d)}
 #strip .hd{display:flex;justify-content:space-between;align-items:end;padding:0 20px 18px;gap:16px;position:relative;z-index:2}
 #strip .hd h2{font-size:clamp(28px,5vw,68px)}
-#strip .hd .ct{font-size:clamp(22px,3vw,40px);font-weight:700;color:var(--steel);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#strip .ct{flex:none;font-size:clamp(14px,1.3vw,18px);font-weight:700;color:var(--steel);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 #strip .track{display:flex;gap:16px;padding:0 20px;will-change:transform;position:relative;z-index:2}
 .sc{flex:0 0 min(72vw,min(420px,52vh));background:var(--panel);display:flex;flex-direction:column;border-radius:15px;overflow:hidden}
 .sc .im{position:relative;aspect-ratio:4/5;background:var(--cream);overflow:hidden}
 .sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform 1.2s var(--ease)}.sc:hover img{transform:scale(1.05)}
 .sc .badge{position:absolute;left:12px;top:12px;z-index:2;background:var(--rose);color:#fff;font-size:10px;font-weight:700;padding:6px 10px;border-radius:60px;letter-spacing:.08em}
-#strip .rail{margin:18px 20px 0;height:2px;background:var(--line);position:relative;z-index:2}#strip .rail i{display:block;height:100%;width:0;background:var(--steel)}
-#strip .leo{z-index:1;bottom:10px;opacity:.88}
-@media(max-width:700px){.sc{flex-basis:76vw}}
+#strip .foot{display:flex;align-items:center;gap:16px;margin:18px 20px 0;position:relative;z-index:2}
+#strip .rail{flex:1;height:2px;background:var(--line);position:relative;z-index:2}#strip .rail i{display:block;height:100%;width:0;background:var(--steel)}
+#strip .stick{overflow-x:clip;overflow-y:visible}
+@media(min-width:761px){#strip .hd h2{font-size:min(3.8vw,56px)}#strip .hd{justify-content:center;align-items:center;text-align:center;padding:clamp(26px,6vh,80px) 20px clamp(40px,8vh,84px)}}
+#strip .leo{--lw:min(15vh,max(6vw,min(8vw,calc((100vw - 1030px) / 4.9))));z-index:3;top:50%;width:var(--lw);margin-top:calc(var(--lw) * -1.3);left:calc(var(--lw) * .56);opacity:.95;transform:rotate(66deg);transform-origin:50% 50%}
+#strip .leo.r{left:auto;right:calc(var(--lw) * .56);transform:scaleX(-1) rotate(66deg)}
+.mbr{display:none}
+@media(max-width:760px){.mbr{display:inline}#strip .hd{padding-right:clamp(84px,24vw,110px)}#strip .hd h2{font-size:min(7.4vw,32px);white-space:nowrap}#strip .hd .leo.r.hide-sm{display:block;--lw:clamp(54px,15vw,66px);margin-top:calc(var(--lw) * -1.25 - 34px);right:calc(var(--lw) * .2);transform:scaleX(-1) rotate(22deg)}}
+@media(max-width:760px){#strip .stick{padding-top:0}#strip .hd{padding-bottom:16px}#strip .sc{flex-basis:84vw}#strip .sc .im{aspect-ratio:auto;height:min(calc(84vw * 1.8),calc(100svh - 200px))}#strip .foot{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){#strip{height:auto}#strip .stick{position:relative;height:auto;padding:60px 0}#strip .track{overflow-x:auto}#strip .rail{display:none}}
 
 #box{padding:clamp(70px,10vw,150px) 0}
@@ -164,11 +179,24 @@
 
 #shop{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;background:var(--red);color:#fff;padding:90px 20px;position:relative;overflow:clip}
 #shop>div{position:relative;z-index:2}
+#shop .walk{display:none}
 #shop h2{font-size:clamp(40px,9vw,132px);margin:18px 0 0}
 #shop .cd{display:flex;gap:clamp(14px,3vw,36px);justify-content:center;margin:36px 0 34px;font-variant-numeric:tabular-nums}
 #shop .cd div{min-width:64px}#shop .cd b{display:block;font-size:clamp(30px,5vw,56px);font-weight:700;line-height:1}#shop .cd span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
 #shop .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 #shop .btn{background:var(--steel);color:#2a0f0e}#shop .btn.ol{background:transparent;color:#fff}
+@media(max-width:760px){
+  #shop{min-height:0;padding:44px 20px 64px;place-items:start center;align-content:start}
+  #shop>div{width:100%;max-width:400px}
+  #shop h2{font-size:clamp(38px,11vw,52px);margin-top:16px}
+  #shop .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:28px 0 26px}
+  #shop .cd div{min-width:0;padding:14px 0 12px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);border-radius:10px}
+  #shop .cd b{font-size:30px}#shop .cd span{display:block;margin-top:6px;font-size:10px}
+  #shop .ctas{flex-direction:column;gap:10px}
+  #shop .ctas .btn{width:100%}
+  #shop .leo{display:none!important}
+  #shop .walk{display:block;position:relative;z-index:2;width:min(56vw,230px);height:auto;margin:0 auto 18px;pointer-events:none;filter:drop-shadow(0 12px 16px rgba(0,0,0,.28))}
+}
 </style>
 </head>
 <body>
@@ -181,14 +209,15 @@
       <defs><mask id="starHole" maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200"><rect x="-50" y="-50" width="200" height="200" fill="#fff"/><path id="starPath" fill="#000" d=""/></mask></defs>
       <rect x="-50" y="-50" width="200" height="200" fill="#14213B" mask="url(#starHole)"/>
       <image href="../assets/snakes-ladders-bg.jpg" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice" opacity=".32" mask="url(#starHole)"/>
+      <path id="starEdge" class="star-edge" d=""/>
     </svg>
     <div class="sleeve" id="sleeve">
-      <img class="leo hide-sm" src="../assets/leopard-cutout.png?v=3" alt="" aria-hidden="true" style="left:clamp(10px,3vw,48px);bottom:-6px">
-      <img class="leo r hide-sm" src="../assets/leopard-cutout.png?v=3" alt="" aria-hidden="true" style="right:clamp(10px,3vw,48px);bottom:-6px">
-      <div><img class="logo-fold" src="../assets/logo-gully-nicobar.svg" alt="Gully Labs × Nicobar"><h1 class="ttl">The Collector's<br>Edition of Five</h1><p>Launching 17 December 2026</p></div>
-      <div class="hint">Slide off the sleeve</div>
+      <img class="leo hide-sm" src="../assets/leopard-cutout.png?v=3" alt="" aria-hidden="true" style="left:clamp(10px,3vw,48px);bottom:clamp(56px,8vh,84px)">
+      <img class="leo r hide-sm" src="../assets/leopard-cutout.png?v=3" alt="" aria-hidden="true" style="right:clamp(10px,3vw,48px);bottom:clamp(56px,8vh,84px)">
+      <div><img class="logo-fold" src="../assets/logo-gully-nicobar.svg" alt="Gully Labs × Nicobar"><h1 class="ttl">The Collector's<br>Edition</h1><p>Arriving 17 December 2026</p></div>
+      <div class="hint">Slide to reveal</div>
     </div>
-    <div class="title-end" id="titleEnd"><span class="ribbon">Gully Labs × Nicobar</span><h2 class="ttl">Five pairs. One edition.</h2><a class="btn" href="#collection">Shop now</a></div>
+    <div class="title-end" id="titleEnd"><span class="ribbon">Gully Labs × Nicobar</span><h2 class="ttl">Five expressions.<br>One collaboration.</h2><a class="btn" href="#collection">Shop now</a></div>
     <div class="pull" id="pull">Scroll</div>
   </div>
 </section>
@@ -196,7 +225,7 @@
 <section id="collection" aria-labelledby="clH">
   <img class="roar" src="../assets/leopard-roar.png?v=1" alt="" aria-hidden="true">
   <div class="wrap">
-    <div class="head"><span id="diceLand"></span><p class="eyebrow">The collection</p><h2 class="ttl" id="clH">Five pairs. Men and women.</h2></div>
+    <div class="head"><span id="diceLand"></span><p class="eyebrow">The collection</p><h2 class="ttl" id="clH">Meet the five.</h2></div>
     <div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Gender"><button class="tab" aria-pressed="true" data-g="ALL">All</button><button class="tab" aria-pressed="false" data-g="WOMEN">Women</button><button class="tab" aria-pressed="false" data-g="MEN">Men</button></div></div>
     
     <div class="cards" id="cards"></div>
@@ -209,19 +238,21 @@
 
 <section id="strip" aria-labelledby="stH">
   <div class="stick">
-    <img class="leo hide-sm" src="../assets/leopard-cutout.png?v=3" alt="" aria-hidden="true" style="left:-14px">
-    <img class="leo r hide-sm" src="../assets/leopard-cutout.png?v=3" alt="" aria-hidden="true" style="right:-14px">
-    <div class="hd"><h2 class="ttl" id="stH">A day, in eight moments</h2><span class="ct" id="stCt">01 / 08</span></div>
+    <div class="hd">
+      <img class="leo hide-sm" src="../assets/leopard-cutout.png?v=3" alt="" aria-hidden="true">
+      <h2 class="ttl" id="stH">From one moment <br class="mbr">to the next.</h2>
+      <img class="leo r hide-sm" src="../assets/leopard-cutout.png?v=3" alt="" aria-hidden="true">
+    </div>
     <div class="track" id="track"></div>
-    <div class="rail"><i id="stRail"></i></div>
+    <div class="foot"><div class="rail"><i id="stRail"></i></div><span class="ct" id="stCt">01 / 08</span></div>
   </div>
 </section>
 
 <section id="box" class="board-sec" aria-labelledby="boxH">
-  <img class="leo hide-md" src="../assets/leopard-walk.png?v=1" alt="" aria-hidden="true" style="left:clamp(-10px,1.5vw,24px);bottom:0;width:clamp(170px,20vw,310px)">
+  <img class="leo hide-md" src="../assets/leopard-walk.png?v=1" alt="" aria-hidden="true" style="left:0;bottom:0;width:clamp(230px,28vw,440px)">
   <div class="wrap grid">
     <div class="pic" id="boxPic"><img src="../assets/pack-box.jpg" alt="Navy inner box with a star cut-out beside the red sleeve with two leopards" loading="lazy"><img src="../assets/indian-ocean-M-box.jpg" alt="Indian Ocean pair with its box, laces, scarf and charms" class="off" loading="lazy"></div>
-    <div><p class="eyebrow">The box</p><h2 class="ttl" id="boxH">Kept, not thrown away.</h2>
+    <div><p class="eyebrow">The box</p><h2 class="ttl" id="boxH">A box worth keeping.</h2>
       <p class="lead">Each pair comes in a navy inner box with a star cut-out, inside a red sleeve.</p><ol id="pack"></ol>
       <div class="tg" role="group" aria-label="Box view"><button class="pill" aria-pressed="true" data-b="0">The box</button><button class="pill" aria-pressed="false" data-b="1">Inside</button></div></div>
   </div>
@@ -230,9 +261,10 @@
 <section id="shop" aria-labelledby="shopH">
   <img class="leo hide-sm" src="../assets/leopard-cutout.png?v=3" alt="" aria-hidden="true" style="left:clamp(10px,4vw,64px);bottom:-6px">
   <img class="leo r hide-sm" src="../assets/leopard-cutout.png?v=3" alt="" aria-hidden="true" style="right:clamp(10px,4vw,64px);bottom:-6px">
+  <img class="walk" src="../assets/leopard-walk.png?v=1" alt="" aria-hidden="true">
   <div>
     <span class="ribbon" style="background:var(--navy)">Gully Labs × Nicobar</span>
-    <h2 class="ttl" id="shopH">Choose your edition.</h2>
+    <h2 class="ttl" id="shopH">Make it yours.</h2>
     <div class="cd" id="cd" aria-live="polite"></div>
     <div class="ctas"><a class="btn" id="shopAll" href="#">Shop the collection</a><button class="btn ol" id="viewBag">View cart</button></div>
   </div>
@@ -242,7 +274,7 @@
 
 <script src="../shared/data.js?v=4"></script>
 <script src="../shared/bag.js?v=4"></script>
-<script src="../shared/chrome.js?v=4"></script>
+<script src="../shared/chrome.js?v=5"></script>
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -251,13 +283,14 @@ GL.init({theme:"navy",current:1,header:false});
 $("#shopAll").href=NG.shop.collectionUrl;$("#viewBag").onclick=GL.openBag;
 
 function star(cx,cy,R,r){var d="";for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rad=i%2?r:R;d+=(i?"L":"M")+(cx+rad*Math.cos(a)).toFixed(3)+" "+(cy+rad*Math.sin(a)).toFixed(3)}return d+"Z"}
-$("#starPath").setAttribute("d",star(50,50,7,2.9));
+$("#starPath").setAttribute("d",star(50,50,7,2.9));$("#starEdge").setAttribute("d",star(50,50,7,2.9));
 
-var rv=$("#reveal"),sl=$("#sleeve"),sp=$("#starPath"),stg=$(".stick");
+var rv=$("#reveal"),sl=$("#sleeve"),sp=$("#starPath"),se=$("#starEdge"),stg=$(".stick");
+var sdD=null,sdW=0,sdH=0;function shoeDrop(){if(sdD===null||sdW!==innerWidth||sdH!==innerHeight){var im=$("#heroShoe");if(!im.offsetHeight)return 0;var bx=im.parentNode.getBoundingClientRect(),st=stg.getBoundingClientRect();sdW=innerWidth;sdH=innerHeight;sdD=(st.top+st.height/2)-(bx.top+im.offsetTop+im.offsetHeight*.51)}return sdD}
 function reveal(){var r=rv.getBoundingClientRect(),h=rv.offsetHeight-innerHeight,p=clamp(-r.top/h,0,1),a=ease(clamp(p/.3,0,1)),b=clamp((p-.36)/.5,0,1);
   sl.style.setProperty("--sl",a.toFixed(4));
-  sp.setAttribute("transform","translate(50 50) scale("+(1+Math.pow(b,2.2)*34).toFixed(3)+") rotate("+(b*24).toFixed(2)+") translate(-50 -50)");
-  stg.style.setProperty("--ss",(1.35-.35*ease(b)).toFixed(4));stg.style.setProperty("--te",clamp((p-.82)/.14,0,1).toFixed(3))}
+  var stf="translate(50 50) scale("+(1+Math.pow(b,2.2)*34).toFixed(3)+") rotate("+(b*24).toFixed(2)+") translate(-50 -50)";sp.setAttribute("transform",stf);se.setAttribute("transform",stf);
+  stg.style.setProperty("--ss",(1.35-.35*ease(b)).toFixed(4));stg.style.setProperty("--sy",(shoeDrop()*(1-ease(b))).toFixed(1)+"px");stg.style.setProperty("--te",clamp((p-.82)/.14,0,1).toFixed(3))}
 
 /* collection cards: one card per pair per gender; gender tabs + style filter; hover (desktop) or ADD (mobile) shows size pills */
 var cG="ALL",cS=null;
@@ -289,7 +322,7 @@ var curId=initId,curView=0,curGender="MEN",buyCtrl=null;
 $("#pdpHost").innerHTML='<article class="ch wrap" id="pdp" aria-labelledby="pTitle">'+
   '<div class="viewer"><div class="frame" tabindex="0" role="group" aria-roledescription="gallery" aria-label="Product views. Arrow keys or drag to browse.">'+
   NG.views.map(function(v,i){return '<img data-v="'+v+'" '+(i?'loading="lazy" ':'')+'src="" alt=""'+(i?'':' class="on"')+'>'}).join("")+
-  '<button class="arr p" aria-label="Previous view">‹</button><button class="arr n" aria-label="Next view">›</button><div class="dots" aria-hidden="true">'+NG.views.map(function(_,i){return '<i class="'+(i?"":"on")+'"></i>'}).join("")+'</div><div class="loupe"></div></div>'+
+  '<button class="arr p" aria-label="Previous view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arr n" aria-label="Next view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="dots" aria-hidden="true">'+NG.views.map(function(_,i){return '<i class="'+(i?"":"on")+'"></i>'}).join("")+'</div><div class="loupe"></div></div>'+
   '<div class="thumbs" role="group" aria-label="Views">'+NG.views.map(function(v,i){return '<button aria-pressed="'+(i?"false":"true")+'" data-i="'+i+'" aria-label="'+NG.viewName[v]+'"><img src="" alt="" loading="lazy"></button>'}).join("")+'</div></div>'+
   '<div class="info"><p class="cnt" id="pCnt"></p><h3 class="ttl" id="pTitle"></h3><p class="meta" id="pMeta"></p><p class="line" id="pLine"></p>'+
   '<div class="styles"><div class="sth"><span>Style</span><span id="pStyleCount">05 editions</span></div><div class="stlist" id="stList" role="group" aria-label="Choose style">'+
