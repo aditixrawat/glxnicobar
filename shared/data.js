@@ -1,10 +1,10 @@
 /* Gully Labs x Nicobar: one source of truth for all three microsites.
    Sources: names, colours, styles and prices from "NICO Touchpoints _ INTERNAL.xlsx" (nomenclature tab);
-   concept, packaging and teaser from "NicoGully_internal.pptx"; launch date from the page request (17/12/2026);
+   concept, packaging and teaser from "NicoGully_internal.pptx"; launch date from the page request (24/12/2026);
    photos from the E-COM SHOOT folders (PRODUCT 1-5, men and women).
    Anything marked TODO is not in the brief and must be confirmed before launch. */
 window.NG = {
-  launch: "2026-12-17T00:00:00+05:30",
+  launch: "2026-12-24T00:00:00+05:30",
   collab: { a: "Gully Labs", b: "Nicobar" },
   logoGully: "https://gullylabs.com/cdn/shop/files/image_25_9aaed497-40c5-4b63-87e3-c7e933171a81.png?v=1776683931&width=328",
   concept: {
