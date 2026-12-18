@@ -14,6 +14,20 @@ window.NG = {
     body2: "That contrast is the Gully at Play philosophy: where the ordinary meets the extraordinary, and even the most mundane moments are made a little more fun. The NicoGully shoes are the catalyst for the shift."
   },
   packaging: ["Inner box", "Sleeve", "Scarf collectible", "Charms"],
+  /* Gully Labs stores from gullylabs.com/pages/find-a-store (read 18 Dec 2026; that page lists no opening hours).
+     TODO: confirm with the Gully Labs retail team that every store below carries the collection, and add hours.
+     TODO: Nicobar stores still to come from the Nicobar retail team.
+     type must be "Nicobar" or "Gully Labs". */
+  stores: [
+    { type: "Gully Labs", name: "Gully Labs Flagship, Panchsheel", city: "New Delhi", address: "Local Shopping Center, 14, Panchsheel Park, New Delhi, Delhi 110017", hours: "", phone: "+91 99102 77889", map: "https://maps.app.goo.gl/Dd1G9cFU6N2XnAo38" },
+    { type: "Gully Labs", name: "Broadway, Ambience Mall", city: "New Delhi", address: "Ground Floor, Ambience Mall, Vasant Kunj II, Vasant Kunj, New Delhi, Delhi 110070", hours: "", phone: "079493 31969", map: "https://maps.app.goo.gl/w6JPRBadpkqVKkLZ8" },
+    { type: "Gully Labs", name: "Gully Labs Flagship, Indiranagar", city: "Bengaluru", address: "502, Chinmaya Mission Hospital Rd, Indira Nagar 1st Stage, Bengaluru, Karnataka 560038", hours: "", phone: "+91 81233 22627", map: "https://maps.app.goo.gl/iNXeLPs6ntzAiDnAA" },
+    { type: "Gully Labs", name: "Broadway, Bandra", city: "Mumbai", address: "CTS No. F/1080, Corner of Hill Rd, Bandra West, Mumbai, Maharashtra 400050", hours: "", phone: "079493 31969", map: "https://maps.app.goo.gl/NnuyoFUFcybsKRk26" },
+    { type: "Gully Labs", name: "Broadway, Banjara Hills", city: "Hyderabad", address: "Road No. 2, next to Park Hyatt, Sri Nagar Colony, Kamalapuri Colony, Banjara Hills, Hyderabad, Telangana 500034", hours: "", phone: "079493 31969", map: "https://maps.app.goo.gl/i1sFVqiVoq9spkJA8" },
+    { type: "Gully Labs", name: "Broadway, Koregaon Park", city: "Pune", address: "Kopa Mall, Koregaon Park Annexe, Koregaon Park, Pune, Maharashtra 411001", hours: "", phone: "079493 31969", map: "https://maps.app.goo.gl/1brNP6y4MKeecewN6" },
+    { type: "Gully Labs", name: "Unconventional, Alipore", city: "Kolkata", address: "1st Floor, Legend Landmark : Eastern Diagnostics, 5C, Alipore Park Rd, Alipore, Kolkata, West Bengal 700027", hours: "", phone: "070445 95966", map: "https://maps.app.goo.gl/oCthLTuASWBWnaWa9" },
+    { type: "Gully Labs", name: "Superkicks, Malviya Nagar", city: "Jaipur", address: "WTP, LG-09, Jawahar Lal Nehru Marg, D-Block, Malviya Nagar, Jaipur, Rajasthan 302017", hours: "", phone: "093513 17281", map: "https://maps.app.goo.gl/zPC7PWD7J1ARJrYEA" }
+  ],
   teaser: "Leopards and Ladders",
   /* Scenes from the campaign film plan (deck slide 14, marked tentative). Film and campaign stills are not in the brief yet. */
   scenes: [

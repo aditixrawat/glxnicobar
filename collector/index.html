@@ -72,6 +72,30 @@
 .card .add::before{content:"";position:absolute;inset:-7px -12px}
 .card .add:hover{border-color:var(--steel);color:var(--steel)}
 .brandstrip,.gfoot,.switch{display:none!important}
+/* store locator */
+#stores{background:var(--cream);color:#000;padding:clamp(56px,8vw,110px) 0;scroll-margin-top:0}
+#stores h2{font-size:clamp(28px,4vw,52px)}
+#stores .lead{margin-top:12px;color:#4b4b4b;max-width:52ch}
+#stores .sbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:28px 0 30px}
+#stores .stype{display:flex;gap:12px;flex-wrap:wrap}
+#stores .stype button{min-width:150px;min-height:46px;padding:0 22px;font:700 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#000;background:transparent;box-shadow:inset 0 0 0 2px #000;cursor:pointer;transition:background .15s,color .15s}
+#stores .stype button[aria-pressed=true]{background:#000;color:#fff}
+#stores .stype button:not([aria-pressed=true]):hover{background:rgba(0,0,0,.06)}
+#stores .scity{margin-left:auto;position:relative;min-width:min(360px,100%)}
+#stores .scity select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;padding:0 44px 0 16px;font:500 15px var(--sans);color:#000;background:#fff;border:2px solid #bdbdbd;border-radius:0;cursor:pointer}
+#stores .scity::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border:solid #000;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+#stores .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#stores .scard{background:#fff;padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px}
+#stores .scard .tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+#stores .scard h3{font-size:19px;font-weight:700;margin-top:6px}
+#stores .scard p{font-size:15px;color:#666;line-height:1.45}
+#stores .scard a{margin-top:auto;padding-top:12px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#000;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+#stores .scard a.tel{margin:0;padding:0;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:#666}
+#stores .scard a:hover{text-decoration:underline;text-underline-offset:4px}
+#stores .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#stores .sempty{grid-column:1/-1;padding:28px;background:#fff;color:#555}
+@media(max-width:900px){#stores .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#stores .scity{margin-left:0;flex:1 1 100%}}
+@media(max-width:600px){#stores .sgrid{grid-template-columns:minmax(0,1fr);gap:14px}#stores .stype{width:100%;gap:8px}#stores .stype button{flex:1 1 0;min-width:0;padding:0 8px;font-size:12px}}
 .buy .add{background:var(--red);color:#fff}.buy .add[disabled]{opacity:1}.buy .add.ok{background:#1a7f4b;color:#fff}
 
 .rdie{position:fixed;left:0;top:0;z-index:200;width:68px;height:68px;border-radius:14px;background:#fff;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:10px;box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 -4px 0 rgba(0,0,0,.08);pointer-events:none;will-change:transform;opacity:0}
@@ -86,7 +110,7 @@
 #reveal .stick .shoe{position:absolute;inset:0;display:grid;place-items:center}
 #reveal .stick .shoe img{width:min(92vw,120vh);height:auto;transform:translateY(var(--sy,0px)) scale(var(--ss,1.3));will-change:transform}
 #reveal .stick svg{position:absolute;inset:0;width:100%;height:100%}
-@media(max-width:899px){#reveal .stick .shoe{bottom:clamp(270px,35vh,330px);overflow:visible;--S:min(122vw,calc((100svh - clamp(270px,35vh,330px)) * 2))}#reveal .stick .shoe img{position:absolute;width:var(--S);max-width:none;left:calc(50% - var(--S) * .5);top:max(0px,calc(100% - var(--S) * .73 - clamp(16px,4vh,40px)))}}
+@media(max-width:899px){#reveal .stick .shoe{bottom:clamp(372px,46vh,400px);overflow:visible;--S:min(122vw,calc((100svh - clamp(372px,46vh,400px) - 24px) * 1.36))}#reveal .stick .shoe img{position:absolute;width:var(--S);max-width:none;left:calc(50% - var(--S) * .5);top:max(0px,calc(100% - var(--S) * .73 - clamp(16px,4vh,40px)))}}
 @media(min-width:900px){#reveal .stick .shoe{bottom:calc(6vh + 330px);overflow:visible}#reveal .stick .shoe{top:clamp(24px,4vh,48px);overflow:visible;--S:min(calc((100svh - calc(6vh + 330px) - clamp(24px,4vh,48px)) * 2.1),125vw)}#reveal .stick .shoe img{position:absolute;width:var(--S);max-width:none;left:calc(50% - var(--S) * .485);top:calc(50% - var(--S) * .51)}}
 .sleeve{position:absolute;inset:0;background:var(--red);color:#fff;display:grid;place-items:center;transform:translateX(calc(var(--sl,0) * 102%));will-change:transform;text-align:center;padding:24px;overflow:hidden}
 .sleeve>*{position:relative;z-index:2}
@@ -101,7 +125,7 @@
 .title-end{position:absolute;left:0;right:0;bottom:6vh;text-align:center;color:#000;opacity:var(--te,0);transform:translateY(calc((1 - var(--te,0)) * 20px));padding:0 16px}
 .title-end h2{font-size:clamp(28px,4.6vw,64px);margin:14px 0 18px}
 .title-end .lead{max-width:46ch;margin:0 auto 18px}
-.title-end .btn{background:#000;color:#fff}
+.title-end .te-ctas{display:flex;gap:clamp(12px,2.5vw,48px);justify-content:center;max-width:780px;margin:0 auto}.title-end .te-ctas .btn{flex:1 1 0;max-width:370px}.title-end .btn{background:#000;color:#fff}.title-end .btn.ol{background:transparent;color:#000;box-shadow:inset 0 0 0 2px #000}@media(max-width:600px){.title-end .te-ctas{flex-direction:column;gap:10px;max-width:420px}.title-end .te-ctas .btn{max-width:none;width:100%}}
 .title-end .ribbon{background:var(--red)}
 #reveal .stick .pull{position:absolute;right:20px;bottom:20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;font-weight:600;opacity:calc(1 - var(--te,0))}
 #reveal .stick .star-edge{fill:none;stroke:#F6E7C8;stroke-width:2.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px rgba(246,231,200,.85)) drop-shadow(0 0 18px rgba(246,231,200,.45))}
@@ -224,8 +248,19 @@
       <div><img class="logo-fold" src="../assets/logo-gully-nicobar.svg" alt="Gully Labs × Nicobar"><h1 class="ttl">Out Of<br>Ordinary</h1><p>24.12.2026</p></div>
       <div class="hint" id="slideHint">Slide to Preview</div>
     </div>
-    <div class="title-end" id="titleEnd"><span class="ribbon">Gully Labs × Nicobar</span><h2 class="ttl">Still waiting for a long weekend to touch grass?</h2><p class="lead">We designed something to change that.</p><a class="btn" href="#collection">Shop now</a></div>
+    <div class="title-end" id="titleEnd"><span class="ribbon">Gully Labs × Nicobar</span><h2 class="ttl">Still waiting for a long weekend to touch grass?</h2><p class="lead">We designed something to change that.</p><div class="te-ctas"><a class="btn" href="#chapters">Shop now</a><a class="btn ol" id="findStore" href="#stores">Find in store</a></div></div>
     <div class="pull" id="pull">Scroll</div>
+  </div>
+</section>
+
+<section id="stores" aria-labelledby="storesH">
+  <div class="wrap">
+    <h2 class="ttl" id="storesH">Find the collection in store</h2>
+    <div class="sbar">
+      <div class="stype" id="sType" role="group" aria-label="Store type"><button aria-pressed="true" data-t="">All</button><button aria-pressed="false" data-t="Nicobar">Nicobar</button><button aria-pressed="false" data-t="Gully Labs">Gully Labs</button></div>
+      <label class="scity"><span class="sr-only">City</span><select id="sCity" aria-label="Select city"><option value="">Select city</option></select></label>
+    </div>
+    <div class="sgrid" id="sGrid" aria-live="polite"></div>
   </div>
 </section>
 
@@ -278,7 +313,7 @@
 
 <div class="sticky" id="sticky"><div><b id="stName">Indian Ocean</b><small id="stMeta"></small></div><a class="btn" id="stGo" href="#">Choose size</a></div>
 
-<script src="../shared/data.js?v=5"></script>
+<script src="../shared/data.js?v=7"></script>
 <script src="../shared/bag.js?v=4"></script>
 <script src="../shared/chrome.js?v=6"></script>
 <script>
@@ -401,12 +436,16 @@ $("#pack").innerHTML=NG.packaging.map(function(x,i){return '<li data-i="'+i+'" t
   $(".tg").addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.b==="0")unzoom()})})();
 $(".tg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$$(".tg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});$$("#boxPic img").forEach(function(im,k){im.classList.toggle("off",k!==+b.dataset.b)})});
 GL.countdown($("#cd"));
-/* line the opening title up with the leopards' faces (desktop, where the leopards show) */
-(function(){var sl=$("#sleeve"),leo=$(".sleeve .leo"),box=$(".sleeve .logo-fold").parentNode,h1=$(".sleeve h1");
-  function al(){box.style.transform="";if(!leo||!leo.offsetHeight||getComputedStyle(leo).display==="none")return;
-    var lr=leo.getBoundingClientRect(),hr=h1.getBoundingClientRect(),face=lr.top+lr.height*.095;
-    box.style.transform="translateY("+Math.round(face-(hr.top+hr.height*.22))+"px)"}
-  addEventListener("load",al);addEventListener("resize",al);leo&&leo.addEventListener("load",al);al()})();
+/* store locator: filter by store type and city */
+(function(){var L=NG.stores||[],sT="",sC="",g=$("#sGrid"),cs=$("#sCity");
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  L.map(function(x){return x.city}).filter(function(c,i,a){return c&&a.indexOf(c)===i}).sort().forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c;cs.appendChild(o)});
+  function draw(){var r=L.filter(function(x){return(!sT||x.type===sT)&&(!sC||x.city===sC)});
+    g.innerHTML=r.length?r.map(function(x){var m=x.map||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([x.name,x.address,x.city].join(", "));
+      return '<article class="scard"><span class="tag">'+esc(x.type)+'</span><h3>'+esc(x.name)+', '+esc(x.city)+'</h3><p>'+esc(x.address)+'</p>'+(x.hours?'<p>'+esc(x.hours)+'</p>':'')+(x.phone?'<p><a class="tel" href="tel:'+esc(x.phone.replace(/[^+0-9]/g,""))+'">'+esc(x.phone)+'</a></p>':'')+'<a href="'+esc(m)+'" target="_blank" rel="noopener">Get directions <span aria-hidden="true">&rarr;</span></a></article>'}).join("")
+      :'<p class="sempty">'+(sT==="Nicobar"?"Nicobar stores carrying the collection will be listed here soon.":"No stores match this filter yet.")+'</p>'}
+  $("#sType").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;sT=b.dataset.t;$$("#sType button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()});
+  cs.addEventListener("change",function(){sC=cs.value;draw()});draw()})();
 (function(){var h=$("#slideHint");if(h&&Date.now()>=new Date(NG.launch).getTime())h.textContent="Explore the Collection";})();
 
 /* in view + sticky mobile buy */
