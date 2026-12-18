@@ -313,7 +313,7 @@
 
 <div class="sticky" id="sticky"><div><b id="stName">Indian Ocean</b><small id="stMeta"></small></div><a class="btn" id="stGo" href="#">Choose size</a></div>
 
-<script src="../shared/data.js?v=7"></script>
+<script src="../shared/data.js?v=8"></script>
 <script src="../shared/bag.js?v=4"></script>
 <script src="../shared/chrome.js?v=6"></script>
 <script>
@@ -442,8 +442,8 @@ GL.countdown($("#cd"));
   L.map(function(x){return x.city}).filter(function(c,i,a){return c&&a.indexOf(c)===i}).sort().forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c;cs.appendChild(o)});
   function draw(){var r=L.filter(function(x){return(!sT||x.type===sT)&&(!sC||x.city===sC)});
     g.innerHTML=r.length?r.map(function(x){var m=x.map||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([x.name,x.address,x.city].join(", "));
-      return '<article class="scard"><span class="tag">'+esc(x.type)+'</span><h3>'+esc(x.name)+', '+esc(x.city)+'</h3><p>'+esc(x.address)+'</p>'+(x.hours?'<p>'+esc(x.hours)+'</p>':'')+(x.phone?'<p><a class="tel" href="tel:'+esc(x.phone.replace(/[^+0-9]/g,""))+'">'+esc(x.phone)+'</a></p>':'')+'<a href="'+esc(m)+'" target="_blank" rel="noopener">Get directions <span aria-hidden="true">&rarr;</span></a></article>'}).join("")
-      :'<p class="sempty">'+(sT==="Nicobar"?"Nicobar stores carrying the collection will be listed here soon.":"No stores match this filter yet.")+'</p>'}
+      return '<article class="scard"><span class="tag">'+esc(x.type)+'</span><h3>'+esc(/,/.test(x.name)||x.name.toLowerCase().indexOf(x.city.toLowerCase())>=0?x.name:x.name+", "+x.city)+'</h3><p>'+esc(x.address)+'</p>'+(x.hours?'<p>'+esc(x.hours)+'</p>':'')+(x.phone?'<p><a class="tel" href="tel:'+esc(x.phone.replace(/[^+0-9]/g,""))+'">'+esc(x.phone)+'</a></p>':'')+'<a href="'+esc(m)+'" target="_blank" rel="noopener">Get directions <span aria-hidden="true">&rarr;</span></a></article>'}).join("")
+      :'<p class="sempty">'+"No stores match this filter."+'</p>'}
   $("#sType").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;sT=b.dataset.t;$$("#sType button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()});
   cs.addEventListener("change",function(){sC=cs.value;draw()});draw()})();
 (function(){var h=$("#slideHint");if(h&&Date.now()>=new Date(NG.launch).getTime())h.textContent="Explore the Collection";})();
