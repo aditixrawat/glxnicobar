@@ -202,9 +202,9 @@
 #strip .foot{display:flex;align-items:center;gap:16px;margin:18px 20px 0;position:relative;z-index:2}
 #strip .rail{flex:1;height:2px;background:var(--line);position:relative;z-index:2}#strip .rail i{display:block;height:100%;width:0;background:var(--steel)}
 #strip .stick{overflow-x:clip;overflow-y:visible}
-@media(min-width:761px){#strip .stick{padding-top:0;padding-bottom:clamp(28px,5vh,56px)}#strip .sc{flex-basis:min(80vw,min(500px,58vh))}#strip .hd h2{font-size:min(2.3vw,32px)}#strip .hd .lead{margin-left:auto;margin-right:auto}#strip .hd{justify-content:center;align-items:center;text-align:center;padding:clamp(26px,6vh,80px) 20px clamp(40px,8vh,84px)}}
+@media(min-width:761px){#strip .stick{padding-top:0;padding-bottom:clamp(28px,5vh,56px)}#strip .sc{flex-basis:min(80vw,min(500px,58vh))}#strip .hd h2{font-size:min(3.1vw,44px)}#strip .hd .lead{margin-left:auto;margin-right:auto}#strip .hd{justify-content:center;align-items:center;text-align:center;padding:clamp(26px,6vh,80px) 20px clamp(40px,8vh,84px)}}
 .mbr{display:none}
-@media(max-width:760px){.mbr{display:inline}#strip .hd h2{font-size:min(5vw,20px)}#strip .hd>div{min-width:0}}
+@media(max-width:760px){.mbr{display:inline}#strip .hd h2{font-size:min(6.2vw,26px)}#strip .hd>div{min-width:0}}
 @media(max-width:760px){#strip .stick{padding-top:0}#strip .hd{padding-bottom:16px}#strip .sc{flex-basis:88vw}#strip .sc .im{aspect-ratio:auto;height:min(calc(84vw * 1.8),calc(100svh - 200px))}#strip .foot{margin-top:16px}}
 #strip{height:auto}#strip .stick{position:relative;height:auto;padding:56px 0 44px}@media(min-width:761px){#strip .stick{padding:0 0 clamp(48px,8vh,88px)}#strip .track{padding:0 max(20px,calc((100vw - 1400px)/2))}}#strip .track{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none;transform:none!important;overscroll-behavior-x:contain}#strip .track::-webkit-scrollbar{display:none}#strip .sc{scroll-snap-align:start}#strip .track::after{content:"";flex:0 0 4px}#strip .track{cursor:grab}#strip .track.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}#strip .track.drag .sc{pointer-events:none}#strip .sc img{-webkit-user-drag:none;user-select:none}
 @media(prefers-reduced-motion:reduce){#strip{height:auto}#strip .stick{position:relative;height:auto;padding:60px 0}#strip .track{overflow-x:auto}#strip .rail{display:none}}
@@ -276,7 +276,7 @@
   <img class="roar" src="../assets/leopard-roar.png?v=1" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="head"><span id="diceLand"></span><p class="eyebrow">The collection</p><h2 class="ttl" id="clH">5 pairs. Out Of Ordinary.</h2><p class="lead">Unexpected textures &amp; patchwork, playful patterns, meaningful motifs and a sizeable step away from the mundane.</p></div>
-    <div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Gender"><button class="tab" aria-pressed="false" data-g="WOMEN">Women</button><button class="tab" aria-pressed="true" data-g="MEN">Men</button></div></div>
+    <div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Gender"><button class="tab" aria-pressed="true" data-g="MEN">Men</button><button class="tab" aria-pressed="false" data-g="WOMEN">Women</button></div></div>
     
     <div class="cards" id="cards"></div>
   </div>
