@@ -56,12 +56,24 @@ window.NG = {
     { who: "The listener", does: "vibes to music on wired earphones", shot: "Moving legs" },
     { who: "The reader", does: "reads in power glasses", shot: "Legs, close up" }
   ],
-  /* Size runs are NOT in the brief. TODO: confirm against the store before launch. */
-  sizes: { MEN: [6, 7, 8, 9, 10, 11], WOMEN: [3, 4, 5, 6, 7, 8] },
+  /* Size runs as on the store (collection 509127786780, read 23 Dec 2026). */
+  sizes: { MEN: [7, 8, 9, 10], WOMEN: [4, 5, 6, 7] },
+  /* Size chart as printed on the gullylabs.com product page (Gully Number 001, read 23 Dec 2026): [UK, EU, US, length cm].
+     TODO: confirm the Nicobar pairs follow the same fit. */
+  sizeChart: {
+    MEN: [[6, 40, 7, 26.1], [7, 41, 8, 26.7], [8, 42, 9, 27.5], [9, 43, 10, 28.1], [10, 44, 11, 28.8], [11, 45, 12, 29.5], [12, 46, 13, 30.1]],
+    WOMEN: [[3, 36, 4, 23.7], [4, 37, 5, 24.3], [5, 38, 6, 25.0], [6, 39, 7, 25.7], [7, 40, 8, 26.3], [8, 41, 9, 27.0]]
+  },
   shop: {
-    collectionUrl: "https://gullylabs.com/collections/gully-labs-x-nicobar", /* TODO: confirm handle */
+    collectionUrl: "https://gullylabs.com/collections/gully-labs-x-nicobar",
     checkoutUrl: "https://gullylabs.com/cart",
-    handles: null /* TODO: { "indian-ocean": { MEN: "handle", WOMEN: "handle" }, ... } to add to the real Shopify cart */
+    handles: {
+      "indian-ocean": { MEN: "gully-labs-x-nicobar-indian-ocean-navy", WOMEN: "gully-labs-x-nicobar-indian-ocean-navy-for-women" },
+      "trail-grey": { MEN: "gully-labs-x-nicobar-leopards-trail-grey", WOMEN: "gully-labs-x-nicobar-leopards-trail-grey-for-women" },
+      "trail-blue-mule": { MEN: "gully-labs-x-nicobar-leopards-trail-blue", WOMEN: "gully-labs-x-nicobar-leopards-trail-blue-for-women" },
+      "rhodo-cream": { MEN: "gully-labs-x-nicobar-rhodo-bloom-cream", WOMEN: "gully-labs-x-nicobar-rhodo-bloom-cream-for-women" },
+      "rhodo-mahogany": { MEN: "gully-labs-x-nicobar-rhodo-bloom-mahogany", WOMEN: "gully-labs-x-nicobar-rhodo-bloom-mahogany-for-women" }
+    }
   },
   products: [
     { id: "indian-ocean", n: "01", name: "Indian Ocean", colour: "Navy", style: "Sneaker", price: 9990, hex: "#1F2A45", ink: "#fff",

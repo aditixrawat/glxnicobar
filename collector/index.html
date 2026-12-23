@@ -26,6 +26,18 @@
 #collection .head .lead{margin-top:16px;max-width:48ch;color:var(--mute)}
 #collection .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:26px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 #collection .tabs,#collection .sils{display:flex;gap:8px;flex-wrap:wrap}
+.sglink{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;padding:11px 4px;cursor:pointer}
+#sg{width:min(520px,calc(100% - 32px));max-height:86vh;overflow:auto;border:0;border-radius:24px;padding:24px;margin:auto;background:#fff;color:#14213b}
+#sg::backdrop{background:rgba(10,14,30,.66)}
+#sg header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+#sg h3{margin:0;font-size:20px;text-transform:uppercase}
+#sg .sgt{display:flex;gap:8px;margin-bottom:14px}
+#sg .sgt button,#sg header button{padding:9px 18px;border-radius:60px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 0 0 1.5px #14213b33;cursor:pointer;color:inherit}
+#sg .sgt button[aria-pressed="true"]{background:#14213b;color:#fff}
+#sg table{width:100%;border-collapse:collapse;text-align:center;font-size:14px}
+#sg th,#sg td{padding:11px 6px;border-bottom:1px solid #14213b1f}
+#sg th{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+#sg p{margin:14px 0 0;font-size:13px;line-height:1.5;opacity:.75}
 #collection .sils{margin-bottom:22px}
 .tab,.sil{padding:11px 22px;border-radius:60px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 0 0 1.5px var(--line);transition:all .2s;color:#fff}
 .tab:hover,.sil:hover{box-shadow:inset 0 0 0 1.5px #fff}
@@ -276,7 +288,7 @@
   <img class="roar" src="../assets/leopard-roar.png?v=1" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="head"><span id="diceLand"></span><p class="eyebrow">The collection</p><h2 class="ttl" id="clH">5 pairs. Out Of Ordinary.</h2><p class="lead">Unexpected textures &amp; patchwork, playful patterns, meaningful motifs and a sizeable step away from the mundane.</p></div>
-    <div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Gender"><button class="tab" aria-pressed="true" data-g="MEN">Men</button><button class="tab" aria-pressed="false" data-g="WOMEN">Women</button></div></div>
+    <div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Gender"><button class="tab" aria-pressed="true" data-g="MEN">Men</button><button class="tab" aria-pressed="false" data-g="WOMEN">Women</button></div><button type="button" class="sglink" data-sg="tabs">Size guide</button></div>
     
     <div class="cards" id="cards"></div>
   </div>
@@ -332,9 +344,9 @@
 
 <div class="sticky" id="sticky"><div><b id="stName">Indian Ocean</b><small id="stMeta"></small></div><a class="btn" id="stGo" href="#">Choose size</a></div>
 
-<script src="../shared/data.js?v=8"></script>
+<script src="../shared/data.js?v=10"></script>
 <script src="../shared/bag.js?v=4"></script>
-<script src="../shared/chrome.js?v=6"></script>
+<script src="../shared/chrome.js?v=7"></script>
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -355,6 +367,11 @@ function reveal(){var r=rv.getBoundingClientRect(),h=rv.offsetHeight-innerHeight
 
 /* collection cards: one card per pair per gender; gender tabs + style filter; hover (desktop) or ADD (mobile) shows size pills */
 var cG="MEN",cS=null;function insideFor(g){var i=$("#insideImg");if(i)i.src=g==="MEN"?"../assets/inside-men.jpg":"../assets/inside-women.jpg"}insideFor(cG);
+/* size guide: one dialog, opened by any [data-sg]; shows only the sizes this collection sells */
+document.body.insertAdjacentHTML("beforeend",'<dialog id="sg" aria-labelledby="sgH"><header><h3 id="sgH">Size guide</h3><button type="button" data-x>Close</button></header><div class="sgt" role="group" aria-label="Gender"><button type="button" data-g="MEN">Men</button><button type="button" data-g="WOMEN">Women</button></div><table><thead><tr><th>UK</th><th>EU</th><th>US</th><th>Length (cm)</th></tr></thead><tbody></tbody></table><p>Measure your foot from the back of the heel to the tip of the longest toe, then match it to the length above.</p></dialog>');
+function sizeRows(g){$("#sg tbody").innerHTML=NG.sizeChart[g].filter(function(r){return NG.sizes[g].indexOf(r[0])>-1}).map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3].toFixed(1)+"</td></tr>"}).join("");$$("#sg .sgt button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.g===g)})}
+addEventListener("click",function(e){var o=e.target.closest("[data-sg]");if(!o)return;sizeRows(o.dataset.sg==="tabs"?cG:curGender);$("#sg").showModal()});
+$("#sg").addEventListener("click",function(e){if(e.target===this||e.target.closest("[data-x]"))return this.close();var b=e.target.closest(".sgt button");if(b)sizeRows(b.dataset.g)});
 var cardList=[];["MEN","WOMEN"].forEach(function(g){NG.products.forEach(function(p){cardList.push({p:p,g:g})})});
 function cardHTML(o){var p=o.p,g=o.g,gl=g==="MEN"?"Men":"Women",nm=p.name+" For "+gl;
   return '<article class="card" data-id="'+p.id+'" data-g="'+g+'" data-style="'+p.style+'"><div class="card__img"><div class="slides">'+

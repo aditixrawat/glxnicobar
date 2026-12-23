@@ -38,7 +38,7 @@
   GL.buy = function (el, p, o) {
     o = o || {}; var st = { g: "MEN", size: null };
     el.classList.add("buy"); if (o.compact) el.classList.add("compact");
-    var sizeLink = NG.shop.sizeChartUrl ? '<a href="' + NG.shop.sizeChartUrl + '">SIZE CHART</a>' : "";
+    var sizeLink = NG.sizeChart ? '<button type="button" class="sglink" data-sg>Size guide</button>' : "";
     el.innerHTML = '<div class="price">' + NG.inr(p.price) + '.00</div>' +
       '<div class="for" role="group" aria-label="For"><span>FOR</span><button class="pill" aria-pressed="true" data-g="MEN">Men</button><button class="pill" aria-pressed="false" data-g="WOMEN">Women</button></div>' +
       '<div class="szh"><span>Select size (UK)</span>' + sizeLink + '</div><div class="szs" role="group" aria-label="UK size"></div>' +
