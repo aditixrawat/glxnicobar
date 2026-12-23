@@ -289,10 +289,9 @@
 <section id="box" class="board-sec" aria-labelledby="boxH">
   <img class="leo hide-md" src="../assets/leopard-walk.png?v=1" alt="" aria-hidden="true" style="left:0;bottom:0;width:clamp(230px,28vw,440px)">
   <div class="wrap grid">
-    <div class="pic" id="boxPic"><img src="../assets/pack-box.jpg" alt="Navy inner box with a star cut-out beside the red sleeve with two leopards" loading="lazy"><img id="insideImg" src="../assets/inside-women.jpg" alt="The unboxed Gully Labs X Nicobar pair with its laces, scarf and charms" class="off" loading="lazy"></div>
+    <div class="pic" id="boxPic"><img id="insideImg" src="../assets/inside-women.jpg" alt="The unboxed Gully Labs X Nicobar pair with its laces, scarf and charms" loading="lazy"></div>
     <div><p class="eyebrow">The box</p><h2 class="ttl" id="boxH">Unbox to play the leopard trails.</h2>
-      <p class="lead">A complete Snakes and Ladders set. With a scarf that doubles up as a board game, charms and a specially embossed glass.</p><ol id="pack"></ol>
-      <div class="tg" role="group" aria-label="Box view"><button class="pill" aria-pressed="true" data-b="0">The box</button><button class="pill" aria-pressed="false" data-b="1">Inside</button></div></div>
+      <p class="lead">A complete Snakes and Ladders set. With a scarf that doubles up as a board game, charms and a specially embossed glass.</p><ol id="pack"></ol></div>
   </div>
 </section>
 
@@ -444,18 +443,15 @@ $("#track").innerHTML=NG.scenes.map(function(s,i){var m=moments[i];
 /* box */
 $("#pack").innerHTML=NG.packaging.map(function(x,i){return '<li data-i="'+i+'" tabindex="0">'+x+"</li>"}).join("");
 /* box list: hover (desktop) or tap (mobile) zooms the Inside photo onto that item */
-(function(){var Z=[[.6,.3,2.3],[.74,.31,3],[.8,.77,2.4],[.2,.26,2.6]],ol=$("#pack"),pic=$("#boxPic"),ins=$$("img",pic)[1],cur=-1,hov=matchMedia("(hover:hover) and (pointer:fine)").matches;
-  function inside(){var b=$('.tg button[data-b="1"]');if(b&&b.getAttribute("aria-pressed")!=="true")b.click()}
+(function(){var Z=[[.6,.3,2.3],[.74,.31,3],[.8,.77,2.4],[.2,.26,2.6]],ol=$("#pack"),pic=$("#boxPic"),ins=$("#insideImg"),cur=-1,hov=matchMedia("(hover:hover) and (pointer:fine)").matches;
   function mark(i){$$("li",ol).forEach(function(l){l.classList.toggle("on",+l.dataset.i===i)})}
-  function zoom(i){var z=Z[i];if(!z||!ins)return;inside();cur=i;pic.classList.add("zoom");if(!hov){var q=pic.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)pic.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"})}
+  function zoom(i){var z=Z[i];if(!z||!ins)return;cur=i;pic.classList.add("zoom");if(!hov){var q=pic.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)pic.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"})}
     ins.style.transform="scale("+z[2]+") translate("+((.5-z[0])*100).toFixed(1)+"%,"+((.5-z[1])*100).toFixed(1)+"%)";mark(i)}
   function unzoom(){cur=-1;pic.classList.toggle("zoom",false);if(ins)ins.style.transform="";mark(-1)}
   if(hov){ol.addEventListener("mouseover",function(e){var l=e.target.closest("li");if(l&&+l.dataset.i!==cur)zoom(+l.dataset.i)});ol.addEventListener("mouseleave",unzoom)}
   function pick(l){if(+l.dataset.i===cur)unzoom();else zoom(+l.dataset.i)}
   ol.addEventListener("click",function(e){var l=e.target.closest("li");if(l)pick(l)});
-  ol.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var l=e.target.closest("li");if(l){e.preventDefault();pick(l)}}});
-  $(".tg").addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.b==="0")unzoom()})})();
-$(".tg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$$(".tg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});$$("#boxPic img").forEach(function(im,k){im.classList.toggle("off",k!==+b.dataset.b)})});
+  ol.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var l=e.target.closest("li");if(l){e.preventDefault();pick(l)}}});})();
 GL.countdown($("#cd"));
 /* store locator: filter by store type and city */
 (function(){var L=NG.stores||[],sT="",sC="",g=$("#sGrid"),cs=$("#sCity"),open=false,mw=$("#sMoreWrap"),mb=$("#sMore"),mt=$("#sMoreTxt"),lim=function(){return innerWidth<=600?4:6};
